@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Prasoon Kushwaha — Swiss Editorial Typography & Grid System (v4)
+   Max 2 font families per language:
+   - EN: Instrument Serif (Display) + Inter (Body/UI)
+   - HI: Noto Serif Devanagari (Display) + Noto Sans Devanagari (Body/UI)
+   ========================================================================== */
+
+:root {
+    /* Warm Ivory & Deep Charcoal Palette */
+    --bg-ivory: #FAF8F4;
+    --bg-ivory-alt: #F2EFE8;
+    --bg-surface: #FFFDF9;
+    --bg-charcoal: #141518;
+    --bg-navy: #162640;
+
+    /* Ink Hierarchy */
+    --ink-primary: #141518;
+    --ink-secondary: #3A3D45;
+    --ink-muted: #5C606A;
+    --ink-on-dark: #FAF8F4;
+    --ink-on-dark-muted: #C9C6BE;
+
+    /* Restrained Accent (Deep Navy) */
+    --accent: #162640;
+    --accent-hover: #0E1A2E;
+
+    /* Hairline Separators */
+    --rule-hairline: rgba(20, 21, 24, 0.12);
+    --rule-medium: rgba(20, 21, 24, 0.24);
+    --rule-strong: #141518;
+    --rule-dark: rgba(250, 248, 244, 0.18);
+
+    /* Form Feedback */
+    --status-success: #165B33;
+    --status-success-bg: #F1F8F4;
+    --status-error: #8C1D24;
+    --status-error-bg: #FDF2F2;
+
+    /* Font Families (Strictly <= 2 per language) */
+    --font-display-en: 'Instrument Serif', Georgia, serif;
+    --font-body-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --font-display-hi: 'Eczar', 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', Georgia, serif;
+    --font-body-hi: 'Mukta', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+
+    --font-display: var(--font-display-en);
+    --font-body: var(--font-body-en);
+
+    /* Grid & Spacing (4px / 8px Scale) */
+    --container-max: 1440px;
+    --gutter: 24px;
+    --page-margin: clamp(20px, 4vw, 64px);
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast: 160ms var(--ease);
+    --t-base: 260ms var(--ease);
+}
+
+html[lang="hi"] {
+    --font-display: var(--font-display-hi);
+    --font-body: var(--font-body-hi);
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+    line-height: 1.68;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    letter-spacing: 0.006em;
+    word-spacing: 0.055em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang="hi"] body {
+    line-height: 1.78;
+    letter-spacing: 0.004em;
+    word-spacing: 0.04em;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-transition {
+    animation: pageFadeIn 220ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .page-transition { animation: none; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 2000;
+    background: var(--bg-charcoal);
+    color: var(--ink-on-dark);
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.skip-link:focus {
+    left: var(--space-4);
+    top: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   12 / 8 / 4 Column Swiss Editorial Grid System
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-left: var(--page-margin);
+    padding-right: var(--page-margin);
+}
+
+.grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+}
+
+.col-1 { grid-column: span 1; }
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; }
+.col-6 { grid-column: span 6; }
+.col-7 { grid-column: span 7; }
+.col-8 { grid-column: span 8; }
+.col-9 { grid-column: span 9; }
+.col-10 { grid-column: span 10; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 1024px) {
+    .grid-12 {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .col-md-8 { grid-column: span 8; }
+    .col-md-4 { grid-column: span 4; }
+    .col-md-5 { grid-column: span 5; }
+    .col-md-3 { grid-column: span 3; }
+    .col-7, .col-6, .col-5, .col-8, .col-4 { grid-column: span 8; }
+    .col-6.col-md-4, .col-4.col-md-4 { grid-column: span 4; }
+}
+
+@media (max-width: 640px) {
+    .grid-12 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+    [class*="col-"] {
+        grid-column: span 4 !important;
+    }
+}
+
+/* Sections */
+.section {
+    padding: clamp(56px, 7vw, 104px) 0;
+}
+
+.section-compact {
+    padding: clamp(40px, 5vw, 72px) 0;
+}
+
+.section-ivory-alt {
+    background-color: var(--bg-ivory-alt);
+}
+
+.section-ruled {
+    border-top: 1px solid var(--rule-hairline);
+}
+
+.section-dark {
+    background-color: var(--bg-charcoal);
+    color: var(--ink-on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Typographic Scale (Instrument Serif + Inter / Noto Serif + Sans)
+   -------------------------------------------------------------------------- */
+h1, h2, h3, .display-type {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--ink-primary);
+    letter-spacing: 0em;
+    word-spacing: 0.1em;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .display-type {
+    font-weight: 600;
+    letter-spacing: 0;
+    word-spacing: 0.04em;
+}
+
+.t-hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 6.6vw, 6.75rem); /* 46px mobile -> 108px desktop */
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    word-spacing: 0.12em;
+}
+
+html[lang="hi"] .t-hero-name {
+    font-size: clamp(2.65rem, 5.6vw, 5.5rem);
+    line-height: 1.18;
+    letter-spacing: 0.005em;
+    word-spacing: 0.14em;
+    font-weight: 600;
+}
+
+.t-page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem); /* 36px -> 72px */
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: 0em;
+    word-spacing: 0.1em;
+}
+
+html[lang="hi"] .t-page-title {
+    font-size: clamp(2.15rem, 4.2vw, 3.85rem);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.t-section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.1vw, 3rem); /* 30px -> 48px */
+    line-height: 1.14;
+    font-weight: 400;
+    letter-spacing: 0em;
+    word-spacing: 0.1em;
+}
+
+html[lang="hi"] .t-section-heading {
+    line-height: 1.32;
+    font-weight: 600;
+}
+
+.t-subheading {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem); /* 22px -> 28px */
+    line-height: 1.26;
+    font-weight: 400;
+    letter-spacing: 0em;
+    word-spacing: 0.09em;
+}
+
+html[lang="hi"] .t-subheading {
+    line-height: 1.42;
+    font-weight: 600;
+}
+
+.t-body {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.08vw, 1.125rem); /* 15px -> 18px */
+    line-height: 1.7;
+    letter-spacing: 0.006em;
+    word-spacing: 0.055em;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+}
+
+html[lang="hi"] .t-body {
+    line-height: 1.86;
+    word-spacing: 0.09em;
+}
+
+.t-support {
+    font-family: var(--font-body);
+    font-size: clamp(0.8125rem, 0.95vw, 0.9375rem); /* 13px -> 15px */
+    line-height: 1.6;
+    letter-spacing: 0.006em;
+    word-spacing: 0.05em;
+    color: var(--ink-secondary);
+}
+
+html[lang="hi"] .t-support {
+    line-height: 1.74;
+    word-spacing: 0.09em;
+}
+
+.t-meta {
+    font-family: var(--font-body);
+    font-size: clamp(0.6875rem, 0.8vw, 0.8125rem); /* 11px -> 13px */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    word-spacing: 0.18em;
+    color: var(--ink-muted);
+}
+
+html[lang="hi"] .t-meta {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 0.8125rem;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+html[lang="hi"] .eyebrow {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.eyebrow-light {
+    color: var(--ink-on-dark-muted);
+}
+
+/* Subpage Editorial Header */
+.page-masthead {
+    padding: clamp(44px, 6vw, 84px) 0 clamp(32px, 4vw, 56px);
+    border-bottom: 1px solid var(--rule-strong);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-6);
+}
+
+.breadcrumb a {
+    color: var(--ink-primary);
+    font-weight: 500;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media print {
+    body > *:not(#cv-modal) { display: none !important; }
+    #cv-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+    }
+    #cv-modal .modal-panel {
+        border: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    #cv-modal .modal-no-print { display: none !important; }
+}
